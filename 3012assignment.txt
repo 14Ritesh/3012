@@ -1,0 +1,102 @@
+
+STATIC VARIABLES IN PYTHON – 15 QUESTIONS WITH EXAMPLES
+
+1. What is a static variable?
+A static variable is a class-level variable shared by all objects.
+Example:
+class Test:
+    x = 10
+
+2. Where can we declare a static variable?
+Inside a class but outside methods.
+Example:
+class Test:
+    x = 100
+
+3. Can we declare a static variable inside a constructor?
+Yes, using class name.
+Example:
+class Test:
+    def __init__(self):
+        Test.y = 20
+
+4. Can we declare a static variable inside an instance method?
+Yes, using class name.
+Example:
+class Test:
+    def show(self):
+        Test.z = 30
+
+5. Can we declare a static variable inside a class method?
+Yes, using cls or class name.
+Example:
+class Test:
+    @classmethod
+    def show(cls):
+        cls.a = 40
+
+6. Can we declare a static variable inside a static method?
+Yes, using class name.
+Example:
+class Test:
+    @staticmethod
+    def show():
+        Test.b = 50
+
+7. How do we access static variable inside instance method?
+Using self or class name.
+Example:
+print(self.x)
+print(Test.x)
+
+8. How do we access static variable inside constructor?
+Using self or class name.
+Example:
+print(self.x)
+print(Test.x)
+
+9. How do we access static variable inside class method?
+Using cls or class name.
+Example:
+print(cls.x)
+print(Test.x)
+
+10. How do we access static variable inside static method?
+Using class name only.
+Example:
+print(Test.x)
+
+11. How do we access static variable outside the class?
+Using object or class name.
+Example:
+obj = Test()
+print(obj.x)
+print(Test.x)
+
+12. Can static variables have different values for different objects?
+No, they are shared.
+Example:
+obj1 = Test()
+obj2 = Test()
+Test.x = 99
+print(obj1.x, obj2.x)
+
+13. Why do we use static variables?
+To store common data shared by all objects.
+Example:
+class College:
+    name = "ABC College"
+
+14. How do we modify static variables?
+Using class name or cls.
+Example:
+Test.x = 200
+
+15. How do we delete static variables?
+Using del keyword.
+Example:
+del Test.x
+Inside classmethod:
+@classmethod
+def delete_var(cls):
+    del cls.x
